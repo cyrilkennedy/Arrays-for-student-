@@ -1,8 +1,18 @@
 const express = require('express');
 const app = express();
+const dotenv = require ("dotenv")
+// app.listen(5000, () => {
+//   console.log('Server is running on port 5000');
+// });
 
-app.listen(5000, () => {
-  console.log('Server is running on port 5000');
+
+
+dotenv.config()
+
+const port = process.env.PORT || 6000;
+
+app.listen(port, () => {
+  console.log(`Server is running on port 666 ${port}`);
 });
 
 // Students with experiment assignment
@@ -98,4 +108,4 @@ app.get("/students", (req, res) => {
 app.get("/students/:id", (req, res) => {
   const id = req.params.id;
   res.json(students[id]);
-});
+}); 
